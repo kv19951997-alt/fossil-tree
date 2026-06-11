@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>直立樹化石閱讀教材</title>
+
+<style>
+*{
+    box-sizing:border-box;
+}
+
+body{
+    font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;
+    background:#f4f6f9;
+    margin:0;
+    padding:30px;
+    line-height:2;
+    color:#333;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.article{
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.1);
+    font-size:1.2rem;
+}
+
+/* 生詞 */
+.vocab{
+    color:#1565c0;
+    background:#e3f2fd;
+    font-weight:bold;
+    padding:2px 5px;
+    border-radius:5px;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.vocab:hover{
+    background:#bbdefb;
+}
+
+/* 專業詞彙 */
+.term{
+    color:#d84315;
+    background:#fff3e0;
+    font-weight:bold;
+    padding:2px 5px;
+    border-radius:5px;
+    cursor:help;
+    transition:0.2s;
+}
+
+.term:hover{
+    background:#ffe0b2;
+}
+
+/* 遮罩 */
+#overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.6);
+    z-index:999;
+}
+
+/* 生詞視窗 */
+#vocabModal{
+    display:none;
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:450px;
+    max-width:90%;
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    border-top:6px solid #1565c0;
+    box-shadow:0 10px 30px rgba(0,0,0,.3);
+    z-index:1000;
+}
+
+/* 專業詞彙視窗 */
+#termModal{
+    display:none;
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:450px;
+    max-width:90%;
+    background:#fffaf4;
+    padding:25px;
+    border-radius:12px;
+    border-top:6px solid #d84315;
+    box-shadow:0 10px 30px rgba(0,0,0,.3);
+    z-index:1000;
+}
+
+.modal-title{
+    margin-top:0;
+}
+
+.example{
+    margin-top:15px;
+    padding:12px;
+    background:#f5f5f5;
+    border-radius:8px;
+}
+
+.close-btn{
+    margin-top:15px;
+    padding:10px 20px;
+    border:none;
+    border-radius:6px;
+    color:white;
+    cursor:pointer;
+}
+
+#vocabModal .close-btn{
+    background:#1565c0;
+}
+
+#termModal .close-btn{
+    background:#d84315;
+}
+
+@media(max-width:768px){
+    .article{
+        font-size:1rem;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>直立樹化石</h1>
+
+<div class="article">
+
+<p>
+<span class="vocab" onclick="showVocab('直立')">直立</span>樹
+<span class="term" onclick="showTerm('化石')">化石</span>
+之所以讓人
+<span class="vocab" onclick="showVocab('震撼')">震撼</span>，
+是因為它們直直地
+<span class="vocab" onclick="showVocab('橫跨')">橫跨</span>
+了好幾個
+<span class="term" onclick="showTerm('岩層')">岩層</span>。
+
+傳統的課本說，地下的每一層石頭都需要幾百萬年才會慢慢 <span class="term" onclick="showTerm('沉積')">沉積</span>
+形成。可是，把這個說法用在化石樹上，就會有不合理的地方。
+
+</p>
+
+<p>
+大家都知道，一棵
+<span class="vocab" onclick="showVocab('枯死')">枯死</span>
+的樹在自然環境裡不可能放幾百萬年還不
+<span class="vocab" onclick="showVocab('腐爛')">腐爛</span>。
+
+如果岩層真的像 <span class="term" onclick="showTerm('演化論')">演化論</span>
+說的那樣慢慢累積，那麼樹的上面在被完全 <span class="vocab" onclick="showVocab('掩埋')">掩埋</span>
+以前，一定早就因為 <span class="vocab" onclick="showVocab('風化')">風化</span>
+而消失了。
+
+</p>
+
+<p>
+這項證據不但挑戰了
+<span class="vocab" onclick="showVocab('漫長')">漫長</span>
+的時間觀念，也證明了岩層並不是經過很長時間累積的。
+
+相反地，這表示許多岩層是在非常短的時間內就很快地 <span class="vocab" onclick="showVocab('堆疊')">堆疊</span>
+而成，使樹木在腐爛前就得到保護。
+
+</p>
+
+<p>
+這種又大又快的沉積現象，更符合全球
+<span class="term" onclick="showTerm('大洪水')">大洪水</span>
+這類
+<span class="vocab" onclick="showVocab('災變')">災變</span>
+情況。
+
+這些站在岩層裡的化石樹正告訴我們：岩層形成的時間比大家想的快很多，地球的歷史也可能比傳統的看法年輕得多。
+
+</p>
+
+</div>
+
+</div>
+
+<!-- 遮罩 -->
+
+<div id="overlay" onclick="closeModal()"></div>
+
+<!-- 生詞視窗 -->
+
+<div id="vocabModal">
+    <h2 class="modal-title" id="vocabTitle"></h2>
+
+```
+<p><strong>English Meaning</strong></p>
+<p id="vocabMeaning"></p>
+
+<div class="example">
+    <strong>Example Sentence</strong>
+    <p id="vocabExample"></p>
+</div>
+
+<button class="close-btn" onclick="closeModal()">關閉</button>
+```
+
+</div>
+
+<!-- 專業詞彙視窗 -->
+
+<div id="termModal">
+    <h2 class="modal-title" id="termTitle"></h2>
+
+```
+<p><strong>Technical Definition</strong></p>
+<p id="termMeaning"></p>
+
+<div class="example">
+    <strong>Example Sentence</strong>
+    <p id="termExample"></p>
+</div>
+
+<button class="close-btn" onclick="closeModal()">關閉</button>
+```
+
+</div>
+
+<script>
+
+const vocabData = {
+
+    "直立":{
+        meaning:"upright; standing vertically",
+        example:"The tree remained upright after the storm."
+    },
+
+    "橫跨":{
+        meaning:"to span across",
+        example:"The bridge spans across the river."
+    },
+
+    "震撼":{
+        meaning:"to shock; to astonish",
+        example:"The discovery shocked many scientists."
+    },
+
+    "枯死":{
+        meaning:"to wither and die",
+        example:"The tree withered and died during the drought."
+    },
+
+    "腐爛":{
+        meaning:"to rot; decay",
+        example:"Dead wood eventually rots in a forest."
+    },
+
+    "掩埋":{
+        meaning:"to bury",
+        example:"The tree was buried by sediment."
+    },
+
+    "風化":{
+        meaning:"weathering",
+        example:"The rock was damaged by weathering."
+    },
+
+    "漫長":{
+        meaning:"long-lasting",
+        example:"It was a long process."
+    },
+
+    "堆疊":{
+        meaning:"to pile up",
+        example:"Layers of sand piled up quickly."
+    },
+
+    "災變":{
+        meaning:"catastrophe",
+        example:"A catastrophe changed the landscape."
+    }
+
+};
+
+const termData = {
+
+    "化石":{
+        meaning:"Preserved remains or traces of ancient organisms.",
+        example:"The fossil was found inside sedimentary rock."
+    },
+
+    "岩層":{
+        meaning:"A layer of rock formed during a particular geological period.",
+        example:"Different rock layers can reveal Earth's history."
+    },
+
+    "沉積":{
+        meaning:"The process by which particles settle and accumulate.",
+        example:"Sediment deposition formed new geological layers."
+    },
+
+    "演化論":{
+        meaning:"The scientific theory that species change over time through evolution.",
+        example:"Evolutionary theory explains biodiversity."
+    },
+
+    "大洪水":{
+        meaning:"A massive flood event described in many historical and religious traditions.",
+        example:"Some researchers compare the deposits to a great flood event."
+    }
+
+};
+
+function showVocab(word){
+
+    document.getElementById("overlay").style.display="block";
+    document.getElementById("vocabModal").style.display="block";
+
+    document.getElementById("vocabTitle").textContent=word;
+    document.getElementById("vocabMeaning").textContent=vocabData[word].meaning;
+    document.getElementById("vocabExample").textContent=vocabData[word].example;
+}
+
+function showTerm(word){
+
+    document.getElementById("overlay").style.display="block";
+    document.getElementById("termModal").style.display="block";
+
+    document.getElementById("termTitle").textContent=word;
+    document.getElementById("termMeaning").textContent=termData[word].meaning;
+    document.getElementById("termExample").textContent=termData[word].example;
+}
+
+function closeModal(){
+
+    document.getElementById("overlay").style.display="none";
+
+    document.getElementById("vocabModal").style.display="none";
+
+    document.getElementById("termModal").style.display="none";
+}
+
+</script>
+
+</body>
+</html>
